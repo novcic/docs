@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.0 - Rolling positions and analytics
+
+- Added BTC Up/Down, Binary key permissions, account history and CSV export.
+- Added independent navigation controls and private monitoring guidance.
+
 ## 1.7.0 - Expiry recovery after downtime
 
 - Missing local expiry-price windows recover automatically from 30 complete closed one-minute Bybit BTCUSDT index candles for the original window. The mean close is a disclosed fallback; complete local TWAP remains preferred.
