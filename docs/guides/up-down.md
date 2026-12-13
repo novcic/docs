@@ -12,7 +12,7 @@ Select an active ticket to see its strike, expiration time and countdown. Green 
 
 ## Integrate
 
-1. Read [Bybit spot samples](/reference/binary/binary-market). The chart samples one print per second. The server uses the original trade batch for settlement.
+1. Read [Bybit spot samples](/reference/binary/binary-market). The chart samples one print per second. The server uses individual Bybit trades for settlement. It looks for trades before and after expiry in one continuous WebSocket session or a single recent-trades REST response. Trades across disconnected sessions cannot establish the result.
 2. Submit [a position](/reference/binary/post-binary) with a new UUID. Use the same key and body on retries. Positions last 300 seconds and cannot be closed early.
 3. Refresh [your tickets](/reference/binary/get-binary). The active list includes overdue tickets awaiting evidence. Copy the returned next cursor to fetch older results.
 
