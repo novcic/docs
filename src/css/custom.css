@@ -12,3 +12,16 @@
 
 .markdown h1{font-weight:700}.markdown h2,.markdown h3,.navbar__link,.menu__link--active,.menu__list-item-collapsible>.menu__link,.markdown th,.pagination-nav__label{font-weight:600}
 .markdown strong,.markdown label{font-weight:600}.navbar__brand{font-weight:700}
+
+.doc-section{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:42px;border:0;border-radius:8px;padding:9px 12px;text-align:left;background:none;color:var(--text);font:600 14px Inter,sans-serif;cursor:pointer}
+.doc-section:hover,.doc-section[aria-expanded=true]{background:var(--surface-soft);color:var(--primary)}
+.doc-section span:last-child{font-size:18px}
+.doc-children{list-style:none;margin:3px 0 7px 10px;padding:0 0 0 6px;border-left:1px solid var(--border)}
+.doc-children[hidden]{display:none}
+.doc-children .menu__link{overflow-wrap:anywhere;line-height:1.45;white-space:normal}
+.menu.thin-scrollbar{overflow-y:auto;overscroll-behavior:contain;padding-bottom:4rem}
+.markdown table{display:block;overflow:auto;max-width:100%}
+.markdown td,.markdown th{min-width:105px}
+.markdown td:last-child{min-width:180px}
+.markdown :is(pre,code){overflow-wrap:anywhere}
+@media(max-width:600px){.doc-search input{width:135px}.navbar__inner{flex-wrap:nowrap}.markdown h1{font-size:26px;overflow-wrap:anywhere}.navbar-sidebar .menu{padding-bottom:90px}}
