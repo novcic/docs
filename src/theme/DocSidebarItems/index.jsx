@@ -7,8 +7,12 @@ function Section({item,path,depth,activePath,onItemClick}){
   const active=contains(item);
   const [expanded,setExpanded]=useState(Boolean(active));
   useEffect(()=>{
-    try{setExpanded(Boolean(active)||sessionStorage.getItem(key)==='open');}
-    catch{setExpanded(Boolean(active));}
+    // Visiting another article must not collapse a section the reader was using.
+    if(active)setExpanded(true);
+    try{
+      if(active)sessionStorage.setItem(key,'open');
+      else if(sessionStorage.getItem(key)==='open')setExpanded(true);
+    }catch{/* Keep local expansion state when browser storage is disabled. */}
   },[active,key]);
   if(item.type==='category'){
     return <li className="menu__list-item">

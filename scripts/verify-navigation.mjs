@@ -10,10 +10,23 @@ try{
  page.on('pageerror',e=>errors.push(e.message));
  for(const width of [1440,390]){
   await page.setViewportSize({width,height:850});
-  await page.goto(root);
+  await page.goto(root+'guides/risk/');
   await page.waitForLoadState('networkidle');
+  await page.evaluate(()=>sessionStorage.clear());
+  await page.reload({waitUntil:'networkidle'});
   if(width===390)await page.locator('.navbar__toggle').click();
   const nav=page.locator('.theme-doc-sidebar-menu:visible').last();
+  const trading=nav.getByRole('button',{name:'Trading & market data',exact:true});
+  assert.equal(await trading.getAttribute('aria-expanded'),'true');
+  await nav.getByRole('button',{name:'REST reference',exact:true}).click();
+  await nav.getByRole('link',{name:'Account analytics',exact:true}).click();
+  await page.waitForURL('**/reference/analytics/');
+  await page.waitForLoadState('networkidle');
+  if(width===390)await page.locator('.navbar__toggle').click();
+  assert.equal(await trading.getAttribute('aria-expanded'),'true');
+  await trading.click();
+  assert.equal(await trading.getAttribute('aria-expanded'),'false');
+  assert.equal(await nav.getByRole('button',{name:'REST reference',exact:true}).getAttribute('aria-expanded'),'true');
   await nav.waitFor({state:'visible',timeout:4000}).catch(async()=>console.log((await page.locator('body').innerText()).slice(0,400)));
   const controls=nav.locator('button.doc-section');
   const count=await controls.count();
