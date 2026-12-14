@@ -1,7 +1,7 @@
 name: Documentation
 on:
   push:
-    branches: [master]
+    branches: [master, dev]
   pull_request:
     branches: [master]
   workflow_dispatch:
@@ -22,6 +22,14 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Verify desktop, mobile and every document
+        run: |
+          npx docusaurus serve --host 127.0.0.1 --port 33771 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:33771/docs/ -o /dev/null
+          node scripts/verify-navigation.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build
